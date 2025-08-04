@@ -1,0 +1,77 @@
+﻿@model University.Models.Instructor
+
+@{
+    ViewData["Title"] = "Instructor-Update";
+}
+
+<h2>Update Instructor - @Model.FullName </h2>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ID" />
+            <div class="form-group">
+                <label asp-for="LastName" class="control-label"></label>
+                <input asp-for="LastName" class="form-control" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FirstMidName" class="control-label"></label>
+                <input asp-for="FirstMidName" class="form-control" />
+                <span asp-validation-for="FirstMidName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="HireDate" class="control-label"></label>
+                <input asp-for="HireDate" class="form-control" type="date" />
+                <span asp-validation-for="HireDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="OfficeAssignment.Location" class="control-label"></label>
+                <input asp-for="OfficeAssignment.Location" class="form-control" />
+                <span asp-validation-for="OfficeAssignment.Location" class="text-danger" />
+            </div>
+
+            <div class="form-group">
+                <label class="control-label">Selected Course: </label>
+                <div class="col-md-offset-2 col-md-10">
+                    <table>
+                        <tr>
+                            @{
+                                int cnt = 0;
+                                List<University.Models.UniversityViewModels.AssignedCourseData> courses = ViewBag.Courses;
+
+                                foreach(var course in courses)
+                                {
+                                    if(cnt++ % 3 == 0)
+                                    {
+                                        @:</tr><tr>
+                                    }
+                                    @:<td>
+                                        <input type="checkbox"
+                                            name="selectedCourses"
+                                            value="@course.CourseID"
+                                            @(Html.Raw(course.Assigned ? "checked=\"checked\"":""))/>
+                                            @course.CourseID @:  @course.Title
+                                    @:</td>
+                                }
+                                @:</tr>
+                            }
+                        
+                    </table>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <br />
+                <input type="submit" value="Update" class="btn btn-primary" />
+                <a class="btn btn-secondary" asp-action="Index">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
